@@ -1,45 +1,19 @@
-620
-eNoAwAE//qRAGwQbUeGxfsglrlYnUpGZTEVYlZGMDOcYCWRmTaWxp5Q
-p                                                     H
-Y                                                     X
-p  wXCmY                         Txg      s           C
-C   F   X                       b        +S           h
-f   6   Z                      j        B I           +
-8   +   j  7B0M   dNLP   VBMw  E       3  x           i
-n   pVgG       4 w    5 z    l X 3FC  B   M           B
-A   s   D  kYWRw  kQ    JUNBEu tD   4 W   S           H
-P   R   + 4    w    lr  S      x    s MjzXmK          U
-+   v   y E   Ly 2    w e    N Z    6     g           J
-5  asDtq   Yav q  Qin4   OOf/   Hezv      S           q
-7                                                     e
-u                                                     G
-u                                                     +
-K                                                     B
-S           D+          W                             F
-R            p      J   m                             0
-8            n          Z                             f
-6  +jhd/y    B     i6   G gDb                         u
-3      +     z      T   dJ   k                        R
-R     d      B      a   i    p                        I
-9    Y       E      a   e    H                        H
-7   p        G      R   x0   i                        N
-u  O2cIXU  rtI6x  XJGh5 s c51                         5
-z                                                     E
-r                                                     S
-O                                                     B
-O                                                     1
-1    CO   +nDvak  IP4S          WC2X   /K4f  n    Z   A
-p   w  9  W      p    k        W    K v    6 7d  mu   K
-E  O    I 4      U             s      1      eN  +z   3
-g  y    T e      d             k      u      s M8 d   V
-s  B    w mBHP    G6KR   jsNAz F      O      v A3 A   l
-h  QrQrIL q           T        V  Czm E      j    e   M
-z  c    m U           w        g    P U      y    1   P
-D  K    Y A      f    g        o   0n X    A q    B   d
-j  a    7 QZjRU+  dLSH          uXa Q  lWx3  9    a   k
-O                                                     Y
-e                                                     x
-1sdegnVShEQxpwQZDcag3R4LMxGF2l0qZ2WkK3mOFvFMPyhj9ngULWV
-y09SoOL0UObUU1pd8nGBh0edYqkoCA/Uo93BAu13D86O3+pWL7JTF53
-n9umLl0D4DYIABK0MHEPOP8uBS4CdQrB5NrBLiprSaeAnpsBAAD///D
-yzJo=##################################################
+[package]
+name = "selenium-grpc"
+version = "1.2.17"
+edition = "2021"
+description = "Fluent models and builders for the Selenium gRPC service (Rust port of the Java API)"
+license = "MIT"
+publish = ["gitea"]
+
+[lib]
+name = "selenium_grpc"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+derive_builder = "0.20"
+thiserror = "2.0"
+prost = "0.14"
+prost-types = "0.14"

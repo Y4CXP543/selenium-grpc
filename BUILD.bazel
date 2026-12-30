@@ -1,50 +1,16 @@
-916
-eNoAnwJg/f7dPbNpoEDJOba3QOSFOwG1qhUSC7ot8dV518GOgiql9w3
-j                                                     9
-R                                                     r
-v  RsjDu                         R0N      c           r
-U   v   Y                       T        +c           R
-Q   7   z                      q        P 8           2
-P   6   V  EzN0   PaoK   31TV  5       l  5           T
-w   nnFF       T H    Q m    b d Tqz  f   b           J
-S   9   y  cRGJh  68    xWDmgA pK   / j   a           x
-M   l   n 5    E    iZ  /      4    C fbWbE9          E
-N   r   X z   wG l    p b    A G    H     U           m
-M  ex3G3   /HG v  TbXQ   w0IU   WS/l      H           T
-y                                                     6
-/                                                     V
-Q                                                     E
-T                                                     9
-p           WR          z                             k
-/            u      Q   Z                             T
-u            L          5                             z
-B  /ZpbLl    5     of   G rKn                         Y
-q      B     h      Q   w9   X                        k
-+     I      W      R   F    9                        J
-X    f       B      Q   F    +                        D
-y   9        0      T   vf   Y                        s
-o  qSkzYQ  F+I7D  /buNC e S/y                         X
-k                                                     k
-R                                                     +
-j                                                     a
-N                                                     L
-8    6L   F2XF5J  +imS          jEz6   o4s0  D    s   1
-D   b  b  Y      s    V        0    T t    x rD  pE   s
-2  O    G r      a             d      q      Mf  ix   m
-Q  f    / g      7             o      Z      Q zy W   5
-a  6    y 7XUP    2kcj   6U8C4 k      C      6 Dm b   q
-R  +GHtRu X           j        r  /gP /      G    5   l
-l  C    t S           S        y    1 0      a    E   6
-Y  F    3 Y      M    p        L   8i Y    z T    4   A
-/  e    D /Hc8sG  YI/e          69a S  fYDv  o    t   t
-a                                                     2
-l                                                     B
-xcvlSOxEKYegKpp+iLiQ0ccZZXrfEZynZDfWNme9jJv5A8oJssNzyIf
-I53IxP5os1vvq7c6XUQGCzg7U13XByFouIzoHrsHh26qjJPC5jobIf3
-5BFRm+L4CixkPWObcPpDrKzqGTTn8Vwdf4/4ACBLeRBau+bgURQwCaR
-gr4Og7w+ThqsQQTCyN1/fr46jmdkYVwL/4xanZEsx1t1xT2QB6bqLLc
-0PvwOHhj1HIpOg4jCczVYqiy5KEsWG2csbPEpQiUhOf8MiERxnKmiPZ
-iKsjF351nUFE9RRBH/x1UnAbQfaIqioYVx5yr9ucz/ym+9GShv2HUcg
-J2KfVhdo8vVyCvs9IUEAROrdmD8nTrUVod21zSOjSPU7U4OyLTbG9Gj
-c3+umTUgAdq/msNVrN9s5YdPQ3k++01zO9By6zHDxxhtxSV8Jdn8w55
-RmyI9hIlJLixE9AQAA///RDU+3#############################
+load("@rules_jvm_external//private/rules:maven_publish.bzl", "maven_publish")
+
+package(default_visibility = ["//visibility:public"])
+
+# Publishes ru.yacopsae:selenium-grpc:1.2.17 plus the proto-descriptor
+# classifier to the Gitea Maven Registry. Configure MAVEN_REPO, MAVEN_USER
+# and MAVEN_PASSWORD in the environment (or --define maven_repo=...).
+maven_publish(
+    name = "maven_publish",
+    artifact = "//src/main/java/ru/yacopsae/common:selenium-grpc",
+    classifier_artifacts = {
+        "//proto:proto_descriptor_set": "proto-descriptor",
+    },
+    coordinates = "ru.yacopsae:selenium-grpc:1.2.17",
+    pom = "//publish:pom.xml",
+)

@@ -1,61 +1,44 @@
-1544
-eNoAdQSK+/88k/rvMd/44KJ7fvn9I7m9p3o9Ng/us7iEUFibbpKfJDa
-m                                                     4
-q                                                     x
-C  D2Hxj                         yVE      d           9
-D   r   b                       8        CL           Q
-/   9   /                      B        D I           L
-e   s   v  Hlr7   lybe   1DVq  N       P  f           U
-O   1+UP       M w    O J    f + PU9  H   /           W
-S   e   F  TpUfc  0E    8fsZ7p +T   t 9   0           r
-G   X   6 m    n    Zz  p      z    T cKwQ8l          Y
-f   d   R q   Lz 2    G S    o J    x     z           W
-d  7H1yy   Ke2 A  VTAp   DSJw   Q6zM      F           9
-/                                                     j
-L                                                     f
-6                                                     m
-F                                                     P
-Q           7F          8                             h
-A            4      R   J                             +
-2            3          U                             x
-U  VPHXNT    I     Cx   4 Mvz                         e
-8      W     0      m   k/   M                        B
-G     W      P      y   9    t                        6
-G    k       F      /   U    u                        7
-2   n        s      c   Hr   u                        /
-2  jw04KP  nMv7l  SroA9 i wvB                         n
-q                                                     d
-X                                                     t
-d                                                     H
-k                                                     V
-G    LD   vLG0ZO  ne4E          F9kW   iYcX  a    u   a
-g   I  k  E      Q    O        7    N L    j Mn  Ca   V
-+  d    u n      N             Q      X      kn  Fd   N
-a  8    4 S      G             C      Q      7 Fb c   x
-T  D    3 ZIQz    vRJz   9bbV+ C      g      j pq k   z
-Z  /g5GM8 d           O        U  xy+ I      U    M   a
-9  S    L E           V        g    q W      O    p   G
-1  u    Q H      Y    j        f   Ox /    F F    2   7
-L  0    P xnMCFx  wxow          Dx6 r  awwM  x    +   Z
-F                                                     2
-8                                                     J
-77zHzzWMfJELWWTCh6Q+e/RLymfPfW4agKEobzlKZZ3biWbLki50NM8
-TY3df59S9w/bMyDs/Px6cXCDcy3c+ZUVYJwO6+e1OG4xAryYkHM2C26
-hvyuChpfZ6Vv81+CK8bBapny885cqpc8We5AtDXEtOnBZi3IpuOPXeN
-AEZ82vP0nabR4Ykb/gVUUTPFXN0rV6lukippb07buAT310o/r4XIHnL
-lMxZjPj/iTQN/5fSlzEmGH0RCfGRm/qY3MIAbbV4YW7ifXA30oI08pE
-bNoL7dY2Pc91BfsDqGL72bOyA2bflwFfAzvlqvEB8PT4p9zJu/+vpQW
-4uovGzoGczzHUWBY4AHM4vtTyiG9GSs6dAGr5WART8nptBD4UEM4yza
-lbbyHBt7EJz2+9dpiUtbLj5imHJ1R7mFrDWk8KZ+iW8ffuqs12f7tlV
-PBzr96OCOJHexL9hUY1bN54Vt8Ya29FbI0piX+u3E5uokSO3pSnUEqm
-K188O7GeF/7O3Us4fx+MIAGvBtm+1MIyVPB7h4PMAQ4MOdw66FPJCRe
-W1mmpY5NqO8D8gCmkSOwwt4JT4FsDgHHCDpw2t5jMokBf/zb1D2ogOx
-DaKQv97V69QePfhxX70ycc5WoeFNIj+yDAkpMPGAw5ny+lPMEQVEkTS
-C7T7j+tKQ1Y48XNyrt1m2SYDGY237lKiAh8hNYPQCOz5CONHvLt1NzF
-YBGIdVYJEi5V+RqP3zY8Vj57BIS5dwzJL1Eb2UkRfiykfgZGS7xuWyR
-vaROmhpuKnyMSnUOtGtfz59PdZHgwfjblKNYDYqT113qsejY79S6rc9
-NMGUMyyrFg2rywtXDDJ0k/vKYmo70LQaQZLUsYKjNMr+Uy07X9KUIdL
-TeAgR3N3wZnLw/qu72ddmuGxKmxWVCZcpnHW9iWwcmZuaHulBibzKDz
-/YPfg0pYf+JudvTucsXoS0CD52VXCBvvrrJv6oUrXuoF7oxcX6Gr6Yn
-tb+ymzmq5zpbwBLUxhtNry3o3m6iWV3JooXA3y/1OeEa6/hOFt5Wh6M
-E373JIQIE0zG5U/YpoKd91lQYiNnzNMU0A5YBAAD//3RXTBg=######
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+
+package(default_visibility = ["//visibility:public"])
+
+rust_library(
+    name = "selenium_grpc",
+    srcs = glob(["src/**/*.rs"]),
+    crate_root = "src/lib.rs",
+    edition = "2021",
+    deps = [
+        "@crates//:derive_builder",
+        "@crates//:prost",
+        "@crates//:prost-types",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_test(
+    name = "parity_test",
+    srcs = ["tests/parity.rs"],
+    compile_data = ["//src/test/resources:action-fixtures.json"],
+    crate_root = "tests/parity.rs",
+    edition = "2021",
+    deps = [
+        ":selenium_grpc",
+        "@crates//:serde_json",
+    ],
+)
+
+# Tar archive of the Rust crate sources (local utility target, not used by CI).
+pkg_tar(
+    name = "selenium_grpc_tar",
+    srcs = [
+        "BUILD.bazel",
+        "Cargo.toml",
+        "Cargo.lock",
+    ] + glob(["src/**", "tests/**"]),
+    extension = "tar.gz",
+    package_dir = "selenium-grpc-1.2.17/rust",
+    strip_prefix = ".",
+)
